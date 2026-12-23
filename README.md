@@ -4,8 +4,6 @@
 
 Proyek ini membangun sebuah aplikasi web *photobooth* digital bernama **Kyutbooth** yang dapat dijalankan langsung melalui peramban (*browser*) tanpa memerlukan instalasi tambahan. Tujuannya adalah menyediakan media dokumentasi foto yang praktis, interaktif, dan bebas biaya sewa perangkat keras. Aplikasi ini dikembangkan menggunakan teknologi web standar (HTML5, CSS3, dan JavaScript tanpa *framework*) dengan fitur akses kamera langsung (*Media Capture and Streams API*), pengolahan gambar pada *HTML5 Canvas*, pilihan tata letak (*strip*, *grid*, dan *single portrait*), serta deteksi lubang foto otomatis pada bingkai kustom (*custom frame*) menggunakan algoritma *flood fill*.
 
-Tautan Aplikasi Langsung: [https://netlify.app](https://netlify.app)
-
 ## 2. Anggota Kelompok
 
 1. Khalisha Lidya Paramitha — K1D025010
@@ -37,7 +35,7 @@ Aplikasi dapat dijalankan langsung secara daring maupun secara lokal melalui lan
 
 ### A. Akses Secara Daring (Online)
 1. Buka peramban modern seperti Google Chrome, Mozilla Firefox, atau Microsoft Edge.
-2. Kunjungi alamat [https://netlify.app](https://netlify.app).
+2. Kunjungi alamat [https://netlify.app](https://kyutbooth.netlify.app/).
 3. Berikan izin akses kamera saat diminta oleh peramban, atau gunakan tombol **Upload** untuk memakai foto dari galeri.
 
 ### B. Menjalankan Secara Lokal (Localhost)
