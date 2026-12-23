@@ -41,15 +41,14 @@ KyutBooth adalah aplikasi photobooth berbasis web yang berjalan langsung di pera
 
 ## 5. Struktur Repositori
 
-```
 pemweb-kyutbooth/
-├── kyutbooth.html    # Halaman utama (antarmuka dan logika)
-├── style.css         # Gaya ikon Font Awesome
-├── Font.css          # Deklarasi font Fredoka dan Inter
-├── fonts/            # Berkas font
-├── webfonts/         # Berkas ikon
-└── README.md         # Dokumentasi proyek
-```
+├── kyutbooth.html              # Kode HTML antarmuka dan logika aplikasi
+├── style.css                   # Gaya ikon (Font Awesome)
+├── Font.css                    # Deklarasi font Fredoka dan Inter
+├── Laporan_Akhir.pdf           # Dokumen laporan akhir proyek
+├── PPT_Kyutbooth.pptx          # Slide presentasi
+├── Video_Presentasi.mp4        # Video presentasi
+└── README.md                   # Dokumentasi proyek
 
 ## 6. Petunjuk Menjalankan
 
