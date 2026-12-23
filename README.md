@@ -1,45 +1,96 @@
-# Pembuatan Web Photobooth Interaktif "Kyutbooth"
+# Pembuatan Web Photobooth "KyutBooth"
+
+**Proyek Mata Kuliah Pemrograman Web**  
+Program Studi Statistika, FMIPA Universitas Jenderal Soedirman  
+**Dosen Pengampu:** Ir. Nur Alfi Ekowati, S.Kom., M.Sc.
+
+**Demo:** https://kyutbooth.netlify.app/
+
+---
 
 ## 1. Deskripsi Singkat Proyek
 
-Proyek ini membangun sebuah aplikasi web *photobooth* digital bernama **Kyutbooth** yang dapat dijalankan langsung melalui peramban (*browser*) tanpa memerlukan instalasi tambahan. Tujuannya adalah menyediakan media dokumentasi foto yang praktis, interaktif, dan bebas biaya sewa perangkat keras. Aplikasi ini dikembangkan menggunakan teknologi web standar (HTML5, CSS3, dan JavaScript tanpa *framework*) dengan fitur akses kamera langsung (*Media Capture and Streams API*), pengolahan gambar pada *HTML5 Canvas*, pilihan tata letak (*strip*, *grid*, dan *single portrait*), serta deteksi lubang foto otomatis pada bingkai kustom (*custom frame*) menggunakan algoritma *flood fill*.
+KyutBooth adalah aplikasi photobooth berbasis web yang berjalan langsung di peramban tanpa instalasi. Pengguna dapat mengambil foto dari kamera atau galeri, memilih tata letak dan bingkai, mengatur urutan foto, lalu mengunduh hasilnya dalam format PNG. Admin dapat menambah bingkai PNG transparan, dan posisi lubang foto dideteksi otomatis dengan algoritma *flood fill*. Proyek dikembangkan dengan model Waterfall.
 
 ## 2. Anggota Kelompok
 
-1. Khalisha Lidya Paramitha — K1D025010
-2. Galang Rizqi Utomo — K1D025015
-3. Vania Gustin Mahardika — K1D025043
+| No. | Nama Lengkap | NIM |
+|---|---|---|
+| 1 | Khalisha Lidya Paramitha | K1D025010 |
+| 2 | Galang Rizqi Utomo | K1D025015 |
+| 3 | Vania Gustin Mahardika | K1D025043 |
 
-## 3. Struktur Repository
+## 3. Fitur
 
-```text
-├── css/
-├── html/
-├── laporan/
-├── ppt/
-├── presentasi/
-└── README.md
+- Ambil foto dari kamera dengan hitung mundur 3 detik dan efek kilat
+- Flip mirror dan ganti kamera depan/belakang
+- Unggah foto dari galeri
+- Tiga layout: **Strip** (3 foto), **Grid** (2x2), dan **Single Portrait**
+- Frame warna bawaan: Classic Black, Clean White, dan Soft Pink
+- Frame custom PNG transparan, dengan deteksi otomatis posisi lubang foto
+- Atur urutan, hapus, dan reset foto
+- Unduh hasil sebagai PNG
+- Mode Admin (dengan PIN) untuk menambah dan menghapus frame
+
+## 4. Teknologi
+
+- HTML5, CSS3, JavaScript
+- Canvas API dan MediaDevices `getUserMedia()`
+- Supabase (penyimpanan frame), dengan IndexedDB untuk mode lokal
+- Font Awesome, serta font Fredoka dan Inter
+
+## 5. Struktur Repositori
+
+```
+pemweb-kyutbooth/
+├── kyutbooth.html    # Halaman utama (antarmuka dan logika)
+├── style.css         # Gaya ikon Font Awesome
+├── Font.css          # Deklarasi font Fredoka dan Inter
+├── fonts/            # Berkas font
+├── webfonts/         # Berkas ikon
+└── README.md         # Dokumentasi proyek
 ```
 
-Keterangan:
-* **css/**: Folder yang berisi berkas pengaturan gaya, warna tema, animasi, dan tata letak responsif aplikasi.
-* **html/**: Folder yang berisi kode sumber utama halaman web dan logika JavaScript aplikasi.
-* **laporan/**: Folder yang berisi dokumen laporan akhir perancangan, implementasi, dan pengujian proyek.
-* **ppt/**: Folder yang berisi salindia (*slide*) bahan presentasi proyek.
-* **presentasi/**: Folder yang berisi berkas pendukung dokumentasi presentasi kelompok.
-* **README.md**: Dokumentasi utama repositori proyek.
+## 6. Petunjuk Menjalankan
 
-## 4. Petunjuk Menjalankan Aplikasi
+Cara termudah: buka https://kyutbooth.netlify.app/ dan izinkan akses kamera.
 
-Aplikasi dapat dijalankan langsung secara daring maupun secara lokal melalui langkah-langkah berikut:
+Untuk menjalankan di komputer sendiri:
 
-### A. Akses Secara Daring (Online)
-1. Buka peramban modern seperti Google Chrome, Mozilla Firefox, atau Microsoft Edge.
-2. Kunjungi alamat [https://netlify.app](https://kyutbooth.netlify.app/).
-3. Berikan izin akses kamera saat diminta oleh peramban, atau gunakan tombol **Upload** untuk memakai foto dari galeri.
+1. Clone repositori:
 
-### B. Menjalankan Secara Lokal (Localhost)
-1. Buka halaman repositori GitHub ini dan unduh seluruh berkas proyek (atau lakukan *clone* repositori).
-2. Buka folder proyek menggunakan aplikasi *code editor* seperti Visual Studio Code.
-3. Jalankan berkas utama di dalam folder `html/` menggunakan server lokal seperti ekstensi **Live Server** agar berjalan pada protokol `http://localhost` (wajib untuk izin akses kamera).
-4. Pilih tata letak (*Strip*, *Grid*, atau *Single Portrait*) dan desain bingkai yang diinginkan, ambil foto, lalu klik **Download Hasil (PNG)** untuk menyimpan hasilnya.
+   ```bash
+   git clone https://github.com/vaniamahardika-hue/pemweb-kyutbooth.git
+   cd pemweb-kyutbooth
+   ```
+
+2. Jalankan server lokal:
+
+   ```bash
+   python -m http.server 8000
+   ```
+
+3. Buka `http://localhost:8000/kyutbooth.html`, lalu izinkan akses kamera.
+
+> Kamera hanya bisa diakses melalui `localhost` atau HTTPS.
+
+## 7. Konfigurasi Supabase
+
+Isi `SUPABASE_URL` dan `SUPABASE_ANON_KEY` di `kyutbooth.html`. Jika salah satunya kosong, aplikasi berjalan dalam **mode lokal** dan frame hanya tersimpan di browser tersebut.
+
+Backend yang dibutuhkan:
+
+| Nama | Jenis | Keterangan |
+|---|---|---|
+| `frames` | Tabel | Kolom `id`, `name`, `data`, `created_at` |
+| `check_pin(p_pin)` | Fungsi RPC | Memeriksa PIN admin |
+| `add_frame(p_pin, p_name, p_data)` | Fungsi RPC | Menambah frame dan mengembalikan `id` |
+| `delete_frame(p_pin, p_id)` | Fungsi RPC | Menghapus frame |
+
+## 8. Menambah Frame Custom
+
+1. Klik **Login Admin** dan masukkan PIN.
+2. Isi nama frame, lalu pilih gambar (maksimal 3 MB).
+3. Klik **Tambah Frame**.
+
+Gunakan PNG dengan area transparan sebagai tempat foto. Jika tidak ada area transparan, gambar dipakai sebagai latar belakang.
